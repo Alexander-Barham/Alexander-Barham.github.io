@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Alexander Barham | Networking &amp; Cybersecurity</title>
+  <meta name="description" content="Alexander Barham — aspiring network engineer and cybersecurity analyst. Projects, certifications, and experience.">
+  <style>
+    :root {
+      --bg: #0d1117;
+      --panel: #161b22;
+      --border: #30363d;
+      --text: #e6edf3;
+      --muted: #8b949e;
+      --accent: #3fb950;
+      --accent2: #58a6ff;
+      --mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { background: var(--bg); color: var(--text); font-family: var(--sans); line-height: 1.6; }
+    a { color: var(--accent2); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap { max-width: 880px; margin: 0 auto; padding: 0 24px; }
+
+    nav { position: sticky; top: 0; background: rgba(13,17,23,.92); backdrop-filter: blur(6px); border-bottom: 1px solid var(--border); z-index: 10; }
+    nav .wrap { display: flex; justify-content: space-between; align-items: center; height: 56px; }
+    nav .logo { font-family: var(--mono); color: var(--accent); font-weight: 600; }
+    nav ul { display: flex; gap: 22px; list-style: none; font-size: .92rem; }
+    nav ul a { color: var(--muted); }
+    nav ul a:hover { color: var(--text); text-decoration: none; }
+
+    header { padding: 96px 0 72px; }
+    .prompt { font-family: var(--mono); color: var(--accent); font-size: .95rem; margin-bottom: 14px; }
+    .prompt .cursor { display: inline-block; width: 9px; height: 1.1em; background: var(--accent); vertical-align: text-bottom; animation: blink 1s steps(1) infinite; }
+    @keyframes blink { 50% { opacity: 0; } }
+    h1 { font-size: clamp(2.2rem, 6vw, 3.4rem); line-height: 1.15; margin-bottom: 12px; }
+    .tagline { font-size: 1.2rem; color: var(--muted); max-width: 620px; margin-bottom: 28px; }
+    .btns { display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn { padding: 10px 18px; border-radius: 6px; border: 1px solid var(--border); color: var(--text); font-size: .95rem; }
+    .btn.primary { background: var(--accent); border-color: var(--accent); color: #0d1117; font-weight: 600; }
+    .btn:hover { text-decoration: none; border-color: var(--accent2); }
+
+    section { padding: 56px 0; border-top: 1px solid var(--border); }
+    h2 { font-family: var(--mono); font-size: 1.15rem; color: var(--accent); margin-bottom: 24px; }
+    h2::before { content: "## "; color: var(--muted); }
+    p + p { margin-top: 12px; }
+
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; }
+    .card { background: var(--panel); border: 1px solid var(--border); border-radius: 8px; padding: 20px; }
+    .card h3 { font-size: 1.05rem; margin-bottom: 6px; }
+    .card p { color: var(--muted); font-size: .95rem; }
+    .status { display: inline-block; font-family: var(--mono); font-size: .75rem; padding: 2px 8px; border-radius: 12px; border: 1px solid var(--border); color: var(--muted); margin-bottom: 10px; }
+    .status.wip { color: #d29922; border-color: #d29922; }
+    .status.done { color: var(--accent); border-color: var(--accent); }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+    .tag { font-family: var(--mono); font-size: .75rem; background: #1f2630; color: var(--accent2); padding: 3px 8px; border-radius: 4px; }
+
+    .certs { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-family: var(--mono); }
+    .cert { background: var(--panel); border: 1px solid var(--border); border-radius: 6px; padding: 10px 16px; }
+    .cert small { display: block; color: var(--muted); font-size: .72rem; }
+    .arrow { color: var(--muted); }
+
+    .timeline { list-style: none; }
+    .timeline li { padding-left: 20px; border-left: 2px solid var(--border); padding-bottom: 22px; position: relative; }
+    .timeline li::before { content: ""; position: absolute; left: -6px; top: 6px; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); }
+    .timeline .when { font-family: var(--mono); font-size: .8rem; color: var(--muted); }
+    .timeline p { color: var(--muted); font-size: .95rem; }
+
+    footer { border-top: 1px solid var(--border); padding: 32px 0 48px; color: var(--muted); font-size: .85rem; font-family: var(--mono); }
+
+    @media (max-width: 600px) {
+      nav ul { gap: 14px; font-size: .85rem; }
+      nav ul li.hide-sm { display: none; }
+      header { padding: 64px 0 48px; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="wrap">
+      <a class="logo" href="#">~/alexander</a>
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li class="hide-sm"><a href="#certs">Certs</a></li>
+        <li class="hide-sm"><a href="#experience">Experience</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <header>
+    <div class="wrap">
+      <div class="prompt">alexander@niceville:~$ whoami<span class="cursor"></span></div>
+      <h1>Alexander Barham</h1>
+      <p class="tagline">Aspiring network engineer and cybersecurity analyst. I build labs, write Python tools, and document everything I learn along the way.</p>
+      <div class="btns">
+        <a class="btn primary" href="#projects">View projects</a>
+        <a class="btn" href="https://github.com/Alexander-Barham" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </header>
+
+  <section id="about">
+    <div class="wrap">
+      <h2>about</h2>
+      <p>I'm a student at Northwest Florida State College finishing my A.A. (expected May 2027), with plans to transfer to the University of West Georgia. My focus is networking and security: how traffic moves, how systems break, and how to keep them running.</p>
+      <p>Most of what I know I taught myself: Python, Git, the command line, Windows troubleshooting, and running AI models locally. This site is where I put the work.</p>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="wrap">
+      <h2>projects</h2>
+      <div class="grid">
+        <div class="card">
+          <span class="status wip">in progress</span>
+          <h3>Enterprise Network Lab</h3>
+          <p>A multi-site enterprise network built in Cisco Packet Tracer: VLANs, inter-VLAN routing, DHCP, and access control, with full documentation and topology diagrams.</p>
+          <div class="tags"><span class="tag">Packet Tracer</span><span class="tag">Cisco IOS</span><span class="tag">VLANs</span><span class="tag">Routing</span></div>
+          <!-- When ready, add: <p><a href="https://github.com/Alexander-Barham/REPO-NAME">View on GitHub →</a></p> -->
+        </div>
+        <div class="card">
+          <span class="status wip">in progress</span>
+          <h3>Network Monitoring Tool</h3>
+          <p>A Python tool that checks host availability and latency across a network, logs results, and flags devices that go down.</p>
+          <div class="tags"><span class="tag">Python</span><span class="tag">Sockets</span><span class="tag">ICMP</span><span class="tag">CLI</span></div>
+          <!-- When ready, add: <p><a href="https://github.com/Alexander-Barham/REPO-NAME">View on GitHub →</a></p> -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="certs">
+    <div class="wrap">
+      <h2>certifications</h2>
+      <div class="certs">
+        <div class="cert">CompTIA Network+<small>studying</small></div>
+        <span class="arrow">→</span>
+        <div class="cert">CompTIA Security+<small>planned</small></div>
+        <span class="arrow">→</span>
+        <div class="cert">Cisco CCNA<small>planned</small></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="wrap">
+      <h2>experience</h2>
+      <ul class="timeline">
+        <li>
+          <div class="when">present</div>
+          <h3>Crew Lead, Pounders</h3>
+          <p>Lead shifts and coordinate a team in a fast-paced environment: training, delegation, and keeping things running under pressure.</p>
+        </li>
+        <li>
+          <div class="when">present</div>
+          <h3>AI Contract Work, Handshake AI</h3>
+          <p>Contract work evaluating and improving AI model output.</p>
+        </li>
+        <li>
+          <div class="when">expected May 2027</div>
+          <h3>A.A., Northwest Florida State College</h3>
+          <p>Transferring to the University of West Georgia.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <h2>contact</h2>
+      <p>Open to internships, help-desk and NOC roles, and anything networking. Reach out:</p>
+      <div class="btns" style="margin-top:18px">
+        <a class="btn" href="https://github.com/Alexander-Barham" target="_blank" rel="noopener">GitHub</a>
+        <!-- Uncomment and fill these in:
+        <a class="btn primary" href="mailto:YOUR-EMAIL@example.com">Email</a>
+        <a class="btn" href="https://www.linkedin.com/in/YOUR-LINKEDIN" target="_blank" rel="noopener">LinkedIn</a>
+        -->
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">© 2026 Alexander Barham · alexander-barham.me</div>
+  </footer>
+
+</body>
+</html>
